@@ -1,0 +1,38 @@
+# BlackForgeX Pvt. Ltd.
+
+> Software and hardware development company in Akola, Maharashtra, India. BlackForgeX
+> builds, ships and supports custom software, web and mobile apps, IoT and business
+> automation, and sells ready-made business software: BlackForgeX Hub (shop and factory
+> management on WhatsApp), Hub Factory (CCTV attendance), DealDesk (quotations,
+> e-signatures and GST invoices) and Meridian (air-gapped clinical AI for hospitals).
+> It also builds trading strategies as software. Serves clients in India and worldwide.
+
+- Website: https://blackforge.group
+- Phone / WhatsApp: +91 83089 66290
+- Email: info@blackforge.group
+- Location: Akola, Maharashtra, India
+- Languages: English, Hindi, Marathi
+
+## Company
+
+- [Home](https://blackforge.group/): what BlackForgeX does, from the first line of code to long-term support
+- [Services](https://blackforge.group/services.html): custom software, web applications, Android and iOS apps, support and maintenance, IoT and embedded hardware, cloud, and business automation
+- [About](https://blackforge.group/about.html): how projects run: understand the goal first, build in reviewable steps, ship with testing and security, then support it
+- [Contact](https://blackforge.group/contact.html): phone, WhatsApp and email; you talk directly to the people who would build the software
+
+## Products
+
+- [All products](https://blackforge.group/products.html): overview of the ready-to-use business software
+- [BlackForgeX Hub](https://blackforge.group/hub.html): shop and factory management software for India. GST billing, stock, customer and vendor ledgers and staff attendance in one system. Bills go to customers on WhatsApp, staff report work by WhatsApp text or Hindi/Marathi voice notes, photographed supplier bills become stock entries, and it keeps working offline on the shop's own computer
+- [Hub Factory: CCTV attendance](https://blackforge.group/factory.html): labour attendance from a factory's existing CCTV cameras, with no punch cards or fingerprint readers. Face recognition with a liveness check and a snapshot on every entry, people monitoring by zone, number-plate reading at the gate, shifts, overtime, payroll and pay-slips. Runs offline; footage stays in the factory
+- [DealDesk](https://blackforge.group/dealdesk.html): quotation, e-signature and GST invoice software. Send a quote, get it signed on the customer's own phone through a secure link (no account or app needed), convert it to an invoice, track payments and record delivery proof with GPS. Tamper-evident signatures, no per-signature fees, runs on your own machine
+- [Meridian](https://blackforge.group/meridian.html): air-gapped clinical AI for hospitals. Clinical documentation, patient-record Q&A, medical coding and radiology support, running on the hospital's own hardware so patient data never leaves the building. Refuses to start if pointed outside the hospital network; DPDP 2023, HIPAA and GDPR rules applied as policy; hash-chained audit log
+- [Trading strategy development](https://blackforge.group/quant.html): research, backtesting and code for trading strategies on commodities (gold, silver, MCX), crypto, forex and NSE equities, delivered as full source code. Engineering services only, not investment advice
+
+## Common questions
+
+- **Where is BlackForgeX based?** Akola, Maharashtra, India. It works with businesses anywhere in India and abroad.
+- **What does it build?** Custom software, web and mobile apps, IoT/embedded hardware and business automation, plus its own products for shops, factories, sales teams and hospitals.
+- **Does the software need the internet?** Hub, Hub Factory and DealDesk run on the customer's own computer and keep working offline. Meridian is designed to run fully air-gapped.
+- **Can I see a product before buying?** Yes. Hub is demonstrated on your own bills and Hub Factory on your own camera. Contact +91 83089 66290 on phone or WhatsApp.
+- **How fast do they reply?** Usually within one business day, and often much sooner on WhatsApp or a call.
