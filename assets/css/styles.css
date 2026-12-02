@@ -102,6 +102,7 @@ h1,h2,h3,h4 { font-family: var(--font-head); font-weight: 600; line-height: 1.15
 }
 .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--surface); }
 .nav-cta { margin-left: 8px; }
+.nav-links .nav-cta a.btn-primary { color: #1a0d00; background: var(--grad-ember); }
 .nav-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 8px; width: 42px; height: 42px; cursor: pointer; }
 .nav-toggle span { display: block; width: 18px; height: 2px; background: var(--text); margin: 4px auto; transition: .25s; }
 
