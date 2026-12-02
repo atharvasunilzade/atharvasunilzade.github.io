@@ -50,6 +50,7 @@
     t = (t + new Array(el._len + 1).join(' ')).slice(0, el._len);
     var cells = el.children;
     for (var i = 0; i < el._len; i++) (function (cell, target, i) {
+      cell.classList.toggle('e', target === ' ');
       if (cell.textContent === target) return;
       if (REDUCE) { cell.textContent = target; return; }
       var steps = 3 + Math.floor(Math.random() * 5), n = 0;
@@ -65,31 +66,22 @@
 
   // ---------- board rows ----------
   var ROWS = [
-    ['OAI-SearchBot', 'ChatGPT Search', 'OpenAI'], ['ChatGPT-User', 'ChatGPT links', 'OpenAI'],
-    ['Claude-SearchBot', 'Claude Search', 'Anthropic'], ['Claude-User', 'Claude links', 'Anthropic'],
-    ['PerplexityBot', 'Perplexity', 'Perplexity'], ['DuckAssistBot', 'DuckDuckGo AI', 'DuckDuckGo'],
-    ['Googlebot', 'Google Search', 'Google'], ['bingbot', 'Bing Copilot', 'Microsoft'],
+    ['OAI-SearchBot', 'ChatGPT Search', 'OpenAI'], ['ChatGPT-User', 'ChatGPT, opening a link', 'OpenAI'],
+    ['Claude-SearchBot', 'Claude Search', 'Anthropic'], ['Claude-User', 'Claude, opening a link', 'Anthropic'],
+    ['PerplexityBot', 'Perplexity', 'Perplexity AI'], ['DuckAssistBot', 'DuckDuckGo AI answers', 'DuckDuckGo'],
+    ['Googlebot', 'Google Search and AI Overviews', 'Google'], ['bingbot', 'Bing and Copilot', 'Microsoft'],
     ['Google-Extended', 'Gemini', 'Google'], ['meta-externalagent', 'Meta AI', 'Meta'],
   ];
   var rowsEl = $('b-rows');
-  rowsEl.innerHTML = ROWS.map(function (r, i) {
-    return '<div class="board-row" style="--r:' + i + '"><span class="flaps c-name" data-len="14"></span><span class="flaps c-own" data-len="10"></span>'
-      + '<span class="flaps c-rule" data-len="7"></span><span class="flaps c-door" data-len="7"></span><span class="flaps c-res" data-len="10"></span></div>';
+  rowsEl.innerHTML = ROWS.map(function (r) {
+    return '<div class="board-row"><span class="c-name"><b>' + esc(r[1]) + '</b><small>' + esc(r[2]) + '</small></span><span class="flaps c-res" data-len="10"></span></div>';
   }).join('');
   var rowEls = rowsEl.querySelectorAll('.board-row');
   var board = $('board');
   document.querySelectorAll('.board [data-len]').forEach(function (el) { build(el, +el.getAttribute('data-len')); });
   $('b-score').setAttribute('data-align', 'right');
-  ROWS.forEach(function (r, i) {
-    flap(rowEls[i].querySelector('.c-name'), r[1], 100 + i * 50);
-    flap(rowEls[i].querySelector('.c-own'), r[2], 200 + i * 50);
-  });
+  function status(t) { $('b-tick').textContent = t; }
 
-  function tick() {
-    var d = new Date();
-    $('b-clock').textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
-  }
-  tick(); setInterval(tick, 15000);
 
   function botState(b) {
     if (!b) return 'warn';
@@ -101,44 +93,36 @@
 
   function boardResult(r) {
     board.classList.remove('busy'); board.classList.add('done');
-    flap($('b-site'), r.host.replace(/^www\./, ''), 0);
+    $('b-site').textContent = r.host.replace(/^www\./, '');
+    $('b-sample').hidden = !r.sample;
     flap($('b-score'), String(r.score), 150);
     var byId = {}; r.bots.forEach(function (b) { byId[b.id] = b; });
+    var counts = { ok: 0, bad: 0, warn: 0 };
     ROWS.forEach(function (row, i) {
-      var b = byId[row[0]], el = rowEls[i], d = REDUCE ? 0 : 350 + i * 170;
-      var st = botState(b);
-      var rule = b && b.robotsAllowed ? 'ALLOWED' : 'BLOCKED';
-      var door = !b ? '' : b.tokenOnly ? 'N/A' : b.fetch.ok ? 'OPEN' : b.fetch.uncertain ? 'UNKNOWN' : 'SHUT';
-      var res = st === 'ok' ? 'CAN READ' : st === 'bad' ? 'BLOCKED' : "CAN'T TELL";
-      setTimeout(function () {
-        setCls(el.querySelector('.c-rule'), 'c-rule', rule === 'BLOCKED' ? 'bad' : '');
-        setCls(el.querySelector('.c-door'), 'c-door', door === 'SHUT' ? 'bad' : door === 'UNKNOWN' ? 'warn' : '');
-        setCls(el.querySelector('.c-res'), 'c-res', st);
-      }, d);
-      flap(el.querySelector('.c-rule'), rule, d);
-      flap(el.querySelector('.c-door'), door, d + 60);
-      flap(el.querySelector('.c-res'), res, d + 120);
+      var st = botState(byId[row[0]]), el = rowEls[i].querySelector('.c-res'), d = REDUCE ? 0 : 300 + i * 160;
+      counts[st]++;
+      setTimeout(function () { setCls(el, 'c-res', st); }, REDUCE ? 0 : d + 560);
+      flap(el, st === 'ok' ? 'CAN READ' : st === 'bad' ? 'BLOCKED' : "CAN'T TELL", d);
     });
-    var real = r.fixes.filter(function (f) { return f.level !== 'info'; }).length;
-    flap($('b-tick'), r.sample ? 'SAMPLE REPORT - TRY YOUR SITE' : r.bots.length + ' BOTS CHECKED - ' + (real ? real + ' TO FIX' : 'ALL CLEAR'), 500);
+    status(r.sample ? 'This is an example. Type your own website address above to check it.'
+      : counts.ok + ' of these ' + ROWS.length + ' can read your site' + (counts.bad ? ', ' + counts.bad + ' are blocked' : '') + '. Details below.');
   }
 
-  var LOG = ['OPENING THE WEBSITE', 'READING ROBOTS.TXT', 'VISITING AS GPTBOT', 'VISITING AS CLAUDEBOT', 'VISITING AS PERPLEXITYBOT',
-    'VISITING AS GOOGLEBOT', 'VISITING AS BINGBOT', 'VISITING AS META AI', 'VISITING AS CCBOT', 'READING PAGE TEXT', 'LOOKING FOR SITEMAP', 'LOOKING FOR LLMS.TXT', 'ADDING UP THE SCORE'];
+  var LOG = ['Opening your website…', 'Reading your robots.txt rules…', 'Visiting as ChatGPT…', 'Visiting as Claude…', 'Visiting as Perplexity…',
+    'Visiting as Google…', 'Visiting as Bing…', 'Visiting as Meta AI…', 'Visiting as Common Crawl…', 'Reading your page text…', 'Looking for a sitemap…', 'Adding up the score…'];
   var logTimer = null;
   function boardBusy(host) {
     board.classList.remove('done'); board.classList.add('busy');
-    flap($('b-site'), host.replace(/^https?:\/\//i, '').replace(/^www\./, '').split('/')[0], 0);
+    $('b-site').textContent = host.replace(/^https?:\/\//i, '').replace(/^www\./, '').split('/')[0];
+    $('b-sample').hidden = true;
     flap($('b-score'), '', 0);
     rowEls.forEach(function (el, i) {
-      setCls(el.querySelector('.c-rule'), 'c-rule'); setCls(el.querySelector('.c-door'), 'c-door'); setCls(el.querySelector('.c-res'), 'c-res');
-      flap(el.querySelector('.c-rule'), '', i * 40);
-      flap(el.querySelector('.c-door'), '', i * 40);
-      flap(el.querySelector('.c-res'), 'CHECKING', 200 + i * 60);
+      var c = el.querySelector('.c-res'); setCls(c, 'c-res');
+      flap(c, 'CHECKING', 100 + i * 60);
     });
-    var li = 0; flap($('b-tick'), LOG[0], 0);
+    var li = 0; status(LOG[0]);
     clearInterval(logTimer);
-    logTimer = setInterval(function () { li = Math.min(li + 1, LOG.length - 1); flap($('b-tick'), LOG[li], 0); }, 1100);
+    logTimer = setInterval(function () { li = Math.min(li + 1, LOG.length - 1); status(LOG[li]); }, 1100);
   }
 
   // ---------- form ----------
@@ -148,7 +132,7 @@
     row.classList.remove('bad');
     if (msg) { void row.offsetWidth; row.classList.add('bad'); input.focus(); }
   }
-  input.addEventListener('input', function () { if (err.textContent) showError(''); });
+  input.addEventListener('input', function () { row.classList.remove('hint'); if (err.textContent) showError(''); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = input.value.trim();
@@ -181,7 +165,7 @@
     go.disabled = false; go.textContent = 'Check my website';
     if (!data || data.error) {
       board.classList.remove('busy');
-      flap($('b-tick'), 'CHECK STOPPED', 0);
+      status('The check stopped. See the message above the board.');
       rowEls.forEach(function (el) { flap(el.querySelector('.c-res'), '', 0); });
       track('check_error');
       return showError((data && data.error) || 'Something went wrong. Please try again.');

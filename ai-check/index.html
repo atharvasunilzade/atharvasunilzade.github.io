@@ -102,19 +102,17 @@
   <main>
     <div class="wrap">
       <section class="aic-title">
-        <div>
-          <h1>Can ChatGPT read<br>your website?</h1>
-          <p class="lead">More people ask AI which shop, clinic or supplier to call. See which AI tools can find and read your site, and what to fix if they can't.</p>
-        </div>
+        <h1>Can ChatGPT read your website?</h1>
+        <p class="lead">Type your website address below. In about 15 seconds you'll see which AI tools can read it, and what to fix if they can't.</p>
         <form class="aic-form" id="aic-form" novalidate>
           <label class="l" for="aic-url">Your website address</label>
-          <div class="aic-row" id="aic-row">
+          <div class="aic-row hint" id="aic-row">
             <input id="aic-url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false"
-              placeholder="yourshop.com" aria-describedby="aic-err" required />
+              placeholder="for example: yourshop.com" aria-describedby="aic-err" required />
             <button class="btn btn-primary" id="aic-go" type="submit">Check my website</button>
           </div>
           <p class="aic-err" id="aic-err" role="alert"></p>
-          <p class="aic-meta"><span>Free, no sign-up, about 15 seconds.</span><span>We don't keep the sites you check.</span><span>Try <button type="button" data-try="blackforge.group">blackforge.group</button></span></p>
+          <p class="aic-meta"><span>Free, no sign-up.</span><span>We don't keep the sites you check.</span><span>Or try <button type="button" data-try="blackforge.group">blackforge.group</button></span></p>
         </form>
       </section>
 
@@ -122,16 +120,16 @@
       <section class="board" id="board" aria-label="Which AI tools can read the website">
         <div class="board-in">
           <div class="board-top">
-            <div class="board-name"><span class="lamp" aria-hidden="true"></span><span class="lab am">AI visitors for</span><span class="flaps site" id="b-site" data-len="22"></span></div>
-            <div class="board-score"><span class="lab">Score</span><span class="flaps big" id="b-score" data-len="3"></span><span class="lab" id="b-clock"></span></div>
+            <div class="board-name"><span class="lamp" aria-hidden="true"></span>
+              <div><span class="lab">Results for</span><span class="site" id="b-site">yourshop.example</span><span class="tag" id="b-sample" hidden>Example</span></div>
+            </div>
+            <div class="board-score"><span class="lab">Score out of 100</span><span class="flaps big" id="b-score" data-len="3"></span></div>
           </div>
-          <div class="board-head" aria-hidden="true">
-            <span>AI tool</span><span class="h-own">Company</span><span class="h-rule">robots.txt</span><span class="h-door">Firewall</span><span>Result</span>
-          </div>
+          <div class="board-head" aria-hidden="true"><span>AI tool</span><span>Can it read your site?</span></div>
           <div id="b-rows"></div>
           <div class="board-foot">
-            <span class="flaps ticker" id="b-tick" data-len="30"></span>
-            <span class="note">robots.txt: your rules for bots · Firewall: what happened at the door</span>
+            <p class="status" id="b-tick" aria-live="polite"></p>
+            <span class="legend"><span><em style="background:#46d68a"></em>Can read</span><span><em style="background:#e2462a"></em>Blocked</span><span><em style="background:#ffc53d"></em>Can't tell from outside</span></span>
           </div>
         </div>
       </section>
