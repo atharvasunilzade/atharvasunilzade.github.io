@@ -77,8 +77,10 @@
   document.body.appendChild(overlay);
 
   var modal = overlay.querySelector('.cap-modal');
+  // Tool pages (e.g. /ai-check/) set data-no-popup: no pop-up over a visitor's results
+  var noPopup = document.body.hasAttribute('data-no-popup');
   function openCap() {
-    if (sessionStorage.getItem('bf_cap_seen')) return;
+    if (noPopup || sessionStorage.getItem('bf_cap_seen')) return;
     overlay.classList.add('show');
     sessionStorage.setItem('bf_cap_seen', '1');
   }
@@ -99,8 +101,10 @@
     lastY = window.scrollY;
   }, { passive: true });
   // Back-button intent (mobile): trap one history step
-  history.pushState(null, '', location.href);
-  window.addEventListener('popstate', function () { openCap(); history.pushState(null, '', location.href); });
+  if (!noPopup) {
+    history.pushState(null, '', location.href);
+    window.addEventListener('popstate', function () { openCap(); history.pushState(null, '', location.href); });
+  }
 
   // Callback form -> WhatsApp (most immediate), no backend needed
   var capForm = document.getElementById('cap-form');
