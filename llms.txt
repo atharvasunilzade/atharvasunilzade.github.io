@@ -29,6 +29,10 @@
 - [Meridian](https://blackforge.group/meridian.html): air-gapped clinical AI for hospitals. Clinical documentation, patient-record Q&A, medical coding and radiology support, running on the hospital's own hardware so patient data never leaves the building. Refuses to start if pointed outside the hospital network; DPDP 2023, HIPAA and GDPR rules applied as policy; hash-chained audit log
 - [Trading strategy development](https://blackforge.group/quant.html): research, backtesting and code for trading strategies on commodities (gold, silver, MCX), crypto, forex and NSE equities, delivered as full source code. Engineering services only, not investment advice
 
+## Free tools
+
+- [AI Visibility Check](https://blackforge.group/ai-check/): free check of whether ChatGPT, Claude, Perplexity, Gemini, Google and other AI and search bots may read a website, can actually get through its firewall, and can read its text without JavaScript. Gives a score out of 100, fixes in plain words, and an llms.txt maker. No sign-up
+
 ## Common questions
 
 - **Where is BlackForgeX based?** Akola, Maharashtra, India. It works with businesses anywhere in India and abroad.
