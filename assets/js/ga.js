@@ -7,13 +7,17 @@
   if (location.hostname !== 'blackforge.group' && location.hostname !== 'www.blackforge.group') return; // no local/test visits
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
-  window.gtag('js', new Date());
-  window.gtag('config', ID, {
+  var clean = {
     page_location: location.origin + location.pathname,
-    page_referrer: document.referrer ? document.referrer.split('?')[0] : undefined,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false
-  });
+    page_referrer: document.referrer ? document.referrer.split('?')[0] : ''
+  };
+  window.gtag('js', new Date());
+  // 'set' makes the clean address stick to EVERY event, including ones sent after the AI check
+  // writes ?url=... into the address bar. (The stream's "history change" page views are switched
+  // off in GA admin too, because those would read the address bar again.)
+  window.gtag('set', clean);
+  window.gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false });
+  window.gtag('config', ID, clean);
   var s = document.createElement('script');
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
