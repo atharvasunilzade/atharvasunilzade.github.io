@@ -52,7 +52,7 @@
 .g-card h2 { font-size: 1.2rem; line-height: 1.3; letter-spacing: -.01em; }
 .g-card p { color: var(--muted); font-size: .96rem; flex: 1; }
 .g-card span { color: var(--ember-3); font-weight: 600; font-size: .95rem; }
-html[lang="hi"] .g-art p, html[lang="hi"] .g-art li, .g-card[lang="hi"] { font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", var(--font-body); }
+html[lang="hi"] .g-art p, html[lang="hi"] .g-art li, .g-card[lang="hi"], html[lang="mr"] .g-art p, html[lang="mr"] .g-art li, .g-card[lang="mr"] { font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", var(--font-body); }
 
 @media (max-width: 720px) { .g-cards { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) {

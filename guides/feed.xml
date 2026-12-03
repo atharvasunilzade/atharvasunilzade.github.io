@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>BlackForgeX: AI visibility guides</title>
+    <link>https://blackforge.group/guides/</link>
+    <atom:link href="https://blackforge.group/guides/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Plain guides to make a business website readable to ChatGPT, Claude, Perplexity, Gemini and Google.</description>
+    <language>en-in</language>
+    <lastBuildDate>Thu, 03 Dec 2026 09:00:00 +0530</lastBuildDate>
+    <item>
+      <title>How to check if ChatGPT can read your website</title>
+      <link>https://blackforge.group/guides/can-chatgpt-read-my-website/</link>
+      <guid isPermaLink="true">https://blackforge.group/guides/can-chatgpt-read-my-website/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      <description>Find out in 15 seconds whether ChatGPT, Claude, Perplexity, Gemini and Google can read your website, and what to fix. Free check, plus how to check by hand.</description>
+    </item>
+    <item>
+      <title>robots.txt for AI: allow ChatGPT, Claude, Perplexity and Gemini</title>
+      <link>https://blackforge.group/guides/robots-txt-for-ai/</link>
+      <guid isPermaLink="true">https://blackforge.group/guides/robots-txt-for-ai/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      <description>Copy-paste robots.txt rules that let ChatGPT, Claude, Perplexity and Gemini read your site, or keep you in AI answers while opting out of AI training.</description>
+    </item>
+    <item>
+      <title>Why your website doesn't show up in ChatGPT</title>
+      <link>https://blackforge.group/guides/website-not-showing-in-chatgpt/</link>
+      <guid isPermaLink="true">https://blackforge.group/guides/website-not-showing-in-chatgpt/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      <description>Seven common reasons ChatGPT and Perplexity don't mention your business, from blocked bots and firewalls to thin text, and how to fix each one.</description>
+    </item>
+    <item>
+      <title>Is Cloudflare blocking ChatGPT from your website?</title>
+      <link>https://blackforge.group/guides/cloudflare-blocking-ai-bots/</link>
+      <guid isPermaLink="true">https://blackforge.group/guides/cloudflare-blocking-ai-bots/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      <description>Since July 2025 Cloudflare blocks AI crawlers by default on many new sites. How to tell if it blocks ChatGPT on yours, and how to allow it.</description>
+    </item>
+    <item>
+      <title>What is llms.txt? A plain guide</title>
+      <link>https://blackforge.group/guides/llms-txt/</link>
+      <guid isPermaLink="true">https://blackforge.group/guides/llms-txt/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      <description>llms.txt tells AI tools what your business is and which pages matter. What to put in it, how to upload it, a copy-paste template and a free maker.</description>
+    </item>
+    <item>
+      <title>क्या ChatGPT आपकी वेबसाइट पढ़ सकता है?</title>
+      <link>https://blackforge.group/guides/chatgpt-website-check-hindi/</link>
+      <guid isPermaLink="true">https://blackforge.group/guides/chatgpt-website-check-hindi/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      <description>मुफ़्त में जाँचें कि ChatGPT, Gemini, Perplexity और Google आपकी वेबसाइट पढ़ सकते हैं या नहीं, और अगर नहीं, तो क्या ठीक करना है। 15 सेकंड, बिना साइन-अप।</description>
+    </item>
+    <item>
+      <title>How to let ChatGPT and other AI tools read your WordPress site</title>
+      <link>https://blackforge.group/guides/wordpress-ai-crawlers/</link>
+      <guid isPermaLink="true">https://blackforge.group/guides/wordpress-ai-crawlers/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      <description>Step by step for WordPress: the Discourage search engines box, robots.txt in Yoast or Rank Math, and security plugins that block ChatGPT.</description>
+    </item>
+    <item>
+      <title>How to let ChatGPT and other AI tools read your Wix site</title>
+      <link>https://blackforge.group/guides/wix-ai-crawlers/</link>
+      <guid isPermaLink="true">https://blackforge.group/guides/wix-ai-crawlers/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      <description>How to check and edit your Wix robots.txt so ChatGPT, Claude, Perplexity and Gemini can read your site, plus page settings that hide you from AI.</description>
+    </item>
+    <item>
+      <title>How to let ChatGPT and other AI tools read your Shopify store</title>
+      <link>https://blackforge.group/guides/shopify-ai-crawlers/</link>
+      <guid isPermaLink="true">https://blackforge.group/guides/shopify-ai-crawlers/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      <description>How to check and customise your Shopify robots.txt with robots.txt.liquid so ChatGPT, Perplexity and Gemini can read your product pages.</description>
+    </item>
+    <item>
+      <title>How to let ChatGPT and other AI tools read your Squarespace site</title>
+      <link>https://blackforge.group/guides/squarespace-ai-crawlers/</link>
+      <guid isPermaLink="true">https://blackforge.group/guides/squarespace-ai-crawlers/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      <description>Squarespace has a setting that blocks AI crawlers. Where it is (Settings, Crawlers), what it changes, and how to stay visible to ChatGPT.</description>
+    </item>
+    <item>
+      <title>AI crawler list: bot names and what each one does</title>
+      <link>https://blackforge.group/guides/ai-crawler-list/</link>
+      <guid isPermaLink="true">https://blackforge.group/guides/ai-crawler-list/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      <description>Every major AI crawler user-agent in one table: OpenAI, Anthropic, Perplexity, Google, Apple, Meta, Amazon and more, with what each one does.</description>
+    </item>
+    <item>
+      <title>ChatGPT तुमची वेबसाइट वाचू शकतो का?</title>
+      <link>https://blackforge.group/guides/chatgpt-website-check-marathi/</link>
+      <guid isPermaLink="true">https://blackforge.group/guides/chatgpt-website-check-marathi/</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 +0530</pubDate>
+      <description>ChatGPT, Gemini, Perplexity आणि Google तुमची वेबसाइट वाचू शकतात का ते मोफत तपासा, आणि वाचू शकत नसतील तर काय दुरुस्त करायचं ते पाहा. १५ सेकंद, साइन-अप नाही.</description>
+    </item>
+  </channel>
+</rss>

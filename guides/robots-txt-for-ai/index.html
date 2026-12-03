@@ -13,6 +13,7 @@
   <meta name="theme-color" content="#ffffff" />
   <script>(function(){try{var t=localStorage.getItem("bf-theme");}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");})();</script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="BlackForgeX AI visibility guides" href="https://blackforge.group/guides/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:site_name" content="BlackForgeX Pvt. Ltd." />
@@ -164,7 +165,14 @@
       <div class="g-short"><b>Short answer</b><p>To let AI answer tools read your website, your robots.txt must not disallow their bots. The simplest safe file is <code>User-agent: *</code> with <code>Allow: /</code> and a <code>Sitemap:</code> line. If you want to appear in AI answers but not be used for AI training, block only the training bots (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) and leave the rest open.</p></div>
 
 <h2>Where robots.txt lives</h2>
-<p>It is a plain text file at the top of your website: <code>yourwebsite.com/robots.txt</code>. Bots read it before anything else. On WordPress it is usually made by an SEO plugin such as Yoast or Rank Math, which let you edit it. On Wix, Shopify and Squarespace it is in the SEO settings. On a hand-made site it is a file in the top folder.</p>
+<p>It is a plain text file at the top of your website: <code>yourwebsite.com/robots.txt</code>. Bots read it before anything else. Where you change it depends on how your site is built:</p>
+<ul>
+  <li><b>WordPress:</b> the file editor in Yoast or Rank Math. See <a href="/guides/wordpress-ai-crawlers/">WordPress steps</a>.</li>
+  <li><b>Wix:</b> SEO, Tools and settings, Robots.txt Editor. See <a href="/guides/wix-ai-crawlers/">Wix steps</a>.</li>
+  <li><b>Shopify:</b> a <code>robots.txt.liquid</code> template in your theme code. See <a href="/guides/shopify-ai-crawlers/">Shopify steps</a>.</li>
+  <li><b>Squarespace:</b> no editor, only the AI crawler switch under Settings, Crawlers. See <a href="/guides/squarespace-ai-crawlers/">Squarespace steps</a>.</li>
+  <li><b>A hand-made site:</b> a file called <code>robots.txt</code> in the top folder.</li>
+</ul>
 
 <h2>Option A: let every bot in</h2>
 <p>Best for most shops, clinics, factories and service businesses that want to be found anywhere.</p>
@@ -237,7 +245,7 @@ Sitemap: https://yourwebsite.com/sitemap.xml</pre><button type="button" data-cop
   <li><b>The file in the wrong place.</b> It only works at the top: <code>/robots.txt</code>, not <code>/blog/robots.txt</code>.</li>
   <li><b>Thinking robots.txt is a lock.</b> It is a request. Well-behaved bots follow it. Perplexity says its <code>Perplexity-User</code> fetcher, which acts for a person, generally does not. And a firewall can still block a bot your robots.txt allows.</li>
 </ul>
-<p>robots.txt is only half the story. If your rules say yes but your firewall says no, the bot still can't read you. See <a href="/guides/cloudflare-blocking-ai-bots/">Is Cloudflare blocking ChatGPT?</a></p>
+<p>robots.txt is only half the story. If your rules say yes but your firewall says no, the bot still can't read you. See <a href="/guides/cloudflare-blocking-ai-bots/">Is Cloudflare blocking ChatGPT?</a> For more bots and what each does, see the <a href="/guides/ai-crawler-list/">AI crawler list</a>.</p>
 
       <section class="g-faq">
         <h2>Questions people ask</h2>
@@ -245,7 +253,7 @@ Sitemap: https://yourwebsite.com/sitemap.xml</pre><button type="button" data-cop
       </section>
       <section class="g-more">
         <h2>More guides</h2>
-        <ul><li><a href="/guides/can-chatgpt-read-my-website/">How to check if ChatGPT can read your website</a></li><li><a href="/guides/website-not-showing-in-chatgpt/">Why your website doesn&#x27;t show up in ChatGPT</a></li><li><a href="/guides/cloudflare-blocking-ai-bots/">Is Cloudflare blocking ChatGPT from your website?</a></li><li><a href="/guides/llms-txt/">What is llms.txt? A plain guide</a></li></ul>
+        <ul><li><a href="/guides/ai-crawler-list/">AI crawler list: bot names and what each one does</a></li><li><a href="/guides/wordpress-ai-crawlers/">How to let ChatGPT and other AI tools read your WordPress site</a></li><li><a href="/guides/shopify-ai-crawlers/">How to let ChatGPT and other AI tools read your Shopify store</a></li><li><a href="/guides/cloudflare-blocking-ai-bots/">Is Cloudflare blocking ChatGPT from your website?</a></li></ul>
       </section>
     </article>
   <section class="close-band">
