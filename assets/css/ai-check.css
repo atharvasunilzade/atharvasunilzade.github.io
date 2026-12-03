@@ -308,3 +308,14 @@ html[data-theme="light"] .theme-toggle .moon, html[data-theme="dark"] .theme-tog
 .c-res.bad i { background: linear-gradient(#f06447, #e2462a); }
 .c-res.warn i { background: linear-gradient(#ffd466, #ffc53d); }
 .c-res.ok i.e, .c-res.bad i.e, .c-res.warn i.e { background: var(--tile); }
+
+/* links to the guides */
+.guides-l { padding: 44px 0 0; }
+.guides-l h2 { font-size: 1.6rem; letter-spacing: -.02em; margin-bottom: 14px; }
+.guides-l > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.guides-l a { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 14px; color: var(--text); background: var(--surface); transition: border-color .2s, transform .2s; }
+.guides-l a:hover { border-color: var(--ember); transform: translateY(-2px); }
+.guides-l b { font-family: var(--font-head); font-size: 1.02rem; }
+.guides-l span { color: var(--muted); font-size: .92rem; }
+@media (max-width: 980px) { .guides-l > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .guides-l > div { grid-template-columns: minmax(0, 1fr); } }
