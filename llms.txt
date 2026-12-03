@@ -35,6 +35,8 @@
 
 ## Guides: getting a business found by AI
 
+Full text of every guide in one Markdown file: https://blackforge.group/llms-full.txt
+
 - [How to check if ChatGPT can read your website](https://blackforge.group/guides/can-chatgpt-read-my-website/): the free check, how to read the result, and how to check robots.txt and firewalls by hand
 - [robots.txt for AI](https://blackforge.group/guides/robots-txt-for-ai/): copy-paste rules to allow ChatGPT, Claude, Perplexity and Gemini, or to stay in AI answers while opting out of AI training; full list of AI bot names
 - [Why a website doesn't show up in ChatGPT](https://blackforge.group/guides/website-not-showing-in-chatgpt/): seven common reasons and fixes

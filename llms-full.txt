@@ -1,0 +1,403 @@
+# BlackForgeX AI visibility guides (full text)
+
+> Plain guides to make a business website readable to ChatGPT, Claude, Perplexity, Gemini and Google. Free checker: https://blackforge.group/ai-check/
+
+# How to check if ChatGPT can read your website
+
+Source: https://blackforge.group/guides/can-chatgpt-read-my-website/
+
+**Short answer:** Type your website address into the free [AI Visibility Check](https://blackforge.group/ai-check/). It reads your robots.txt, visits your site as ChatGPT, Claude, Perplexity, Gemini, Google and Bing, and shows which of them can read it, plus what to fix. To check by hand, open `yourwebsite.com/robots.txt` and look for `GPTBot`, `OAI-SearchBot` or `ChatGPT-User` above a `Disallow: /` line.
+
+## Why this matters now
+
+People no longer only scroll Google. They ask ChatGPT "which tile shop in Nagpur delivers?", ask Perplexity for "a CA near me who files GST", or read Google's AI Overview at the top of the results. These tools can only recommend and quote a business whose website they are able to read.
+Many websites block AI tools without the owner knowing: an old robots.txt line, a security plugin, a hosting firewall, or a website that only shows its text after JavaScript runs. The site looks fine to you, but to ChatGPT it is a locked door.
+
+## Check in 15 seconds
+
+- Open the free [AI Visibility Check](https://blackforge.group/ai-check/).
+- Type your website address, for example `yourshop.com`, and press **Check my website**.
+- Read the board. Each AI tool gets a plain answer: **Can read**, **Blocked** or **Can't tell from outside**.
+
+Below the board you get a score out of 100, a list of fixes in plain words (with the exact lines to paste where needed), and a view of what a bot actually reads on your page.
+
+[Check your website free: https://blackforge.group/ai-check/]
+
+## What the results mean
+
+| Result | What it means | What to do |
+|---|---|---|
+| **Can read** | Your rules allow this tool and your server let it in. | Nothing. |
+| **Blocked** by robots.txt | Your robots.txt tells this tool to stay out. | Edit robots.txt. See [robots.txt for AI](https://blackforge.group/guides/robots-txt-for-ai/). |
+| **Blocked** at the firewall | Your rules allow it, but your server, security plugin or CDN turned it away. | Change the firewall or bot setting. See [Is Cloudflare blocking ChatGPT?](https://blackforge.group/guides/cloudflare-blocking-ai-bots/) |
+| **Can't tell** | Google and Bing are often blocked when someone pretends to be them, so a test from outside can't prove it either way. | Check Google Search Console and Bing Webmaster Tools instead. No points are taken off. |
+
+## Check by hand
+
+**1. Your rules.** Open `yourwebsite.com/robots.txt` in a browser. A block looks like this:
+
+```
+User-agent: GPTBot
+Disallow: /
+```
+
+If you see `User-agent: *` followed by `Disallow: /`, every bot is told to stay out, including Google.
+**2. Your door.** This needs a computer terminal. It asks your site for the home page while calling itself ChatGPT's search bot:
+
+```
+curl -I -A "OAI-SearchBot/1.0" https://yourwebsite.com/
+```
+
+A `200` means it got in. `403`, `401` or `503` usually means a firewall turned it away. The free check does this for 17 bots at once.
+
+## ChatGPT uses three different bots
+
+| Bot | What it does | Should a business allow it? |
+|---|---|---|
+| **OAI-SearchBot** | Finds pages to show and link in ChatGPT search answers. | Yes, if you want to appear in ChatGPT answers. |
+| **ChatGPT-User** | Opens a page when a person asks ChatGPT about it or pastes your link. | Yes. |
+| **GPTBot** | Collects pages to train future AI models. | Your choice. Blocking it does not remove you from ChatGPT search. |
+
+Claude and Perplexity work the same way, with separate bots for answers and for training. The [robots.txt guide](https://blackforge.group/guides/robots-txt-for-ai/) lists them all.
+
+## Questions people ask
+
+**Is the AI Visibility Check free?**
+Yes. It is free, needs no sign-up, and we do not keep a list of the websites you check.
+
+**If I block GPTBot, will ChatGPT stop recommending my business?**
+No. GPTBot only collects pages for training. ChatGPT search answers use OAI-SearchBot and ChatGPT-User, which are separate. Blocking those two is what hides you from ChatGPT answers.
+
+**How often should I check?**
+After any change to your website, hosting, security plugin or CDN, and every few months otherwise. Security updates sometimes start blocking bots without telling you.
+
+**Being readable means ChatGPT will recommend me?**
+Being readable is step one. AI tools also look at what your pages say and what other sites say about you, such as Google reviews, directories and news. See why a site may not show up in ChatGPT.
+
+
+---
+
+# robots.txt for AI: allow ChatGPT, Claude, Perplexity and Gemini
+
+Source: https://blackforge.group/guides/robots-txt-for-ai/
+
+**Short answer:** To let AI answer tools read your website, your robots.txt must not disallow their bots. The simplest safe file is `User-agent: *` with `Allow: /` and a `Sitemap:` line. If you want to appear in AI answers but not be used for AI training, block only the training bots (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) and leave the rest open.
+
+## Where robots.txt lives
+
+It is a plain text file at the top of your website: `yourwebsite.com/robots.txt`. Bots read it before anything else. On WordPress it is usually made by an SEO plugin such as Yoast or Rank Math, which let you edit it. On Wix, Shopify and Squarespace it is in the SEO settings. On a hand-made site it is a file in the top folder.
+
+## Option A: let every bot in
+
+Best for most shops, clinics, factories and service businesses that want to be found anywhere.
+
+```
+User-agent: *
+Allow: /
+
+Sitemap: https://yourwebsite.com/sitemap.xml
+```
+
+## Option B: show up in AI answers, but opt out of AI training
+
+Training bots collect pages to build future AI models. Answer bots read your pages when someone asks a question. You can say no to the first and yes to the second.
+
+```
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://yourwebsite.com/sitemap.xml
+```
+
+Google says `Google-Extended` does not affect whether you appear or rank in Google Search. Google's AI Overviews come from normal Google Search crawling (Googlebot).
+
+[Check your website free: https://blackforge.group/ai-check/]
+
+## The AI bots, in one list
+
+| Bot name (User-agent) | Company | What it is for |
+|---|---|---|
+| **Answer tools: read your site when people ask a question** |
+| **OAI-SearchBot** | OpenAI | ChatGPT search answers |
+| **ChatGPT-User** | OpenAI | ChatGPT opening a page for a user |
+| **Claude-SearchBot** | Anthropic | Claude search answers |
+| **Claude-User** | Anthropic | Claude opening a page for a user |
+| **PerplexityBot** | Perplexity | Perplexity search answers |
+| **Perplexity-User** | Perplexity | Perplexity opening a page for a user |
+| **DuckAssistBot** | DuckDuckGo | DuckDuckGo AI answers |
+| **Search engines: also feed AI Overviews, Gemini and Copilot** |
+| **Googlebot** | Google | Google Search and AI Overviews |
+| **bingbot** | Microsoft | Bing and Microsoft Copilot |
+| **Training: blocking these is your choice** |
+| **GPTBot** | OpenAI | Training OpenAI models |
+| **ClaudeBot** | Anthropic | Training Claude models |
+| **Google-Extended** | Google | A rule name only: use of your pages for Gemini |
+| **Applebot-Extended** | Apple | A rule name only: use of your pages for Apple Intelligence |
+| **meta-externalagent** | Meta | Meta AI |
+| **Amazonbot** | Amazon | Alexa and Amazon AI |
+| **CCBot** | Common Crawl | Open web archive used to train many AI models |
+| **Bytespider** | ByteDance | ByteDance AI |
+
+## Mistakes we see most
+
+- **A leftover `Disallow: /`** under `User-agent: *` from when the site was being built. It hides you from every search engine and AI.
+- **WordPress "Discourage search engines"** ticked under Settings, Reading. It adds a noindex tag to every page.
+- **The file in the wrong place.** It only works at the top: `/robots.txt`, not `/blog/robots.txt`.
+- **Thinking robots.txt is a lock.** It is a request. Well-behaved bots follow it. Perplexity says its `Perplexity-User` fetcher, which acts for a person, generally does not. And a firewall can still block a bot your robots.txt allows.
+
+robots.txt is only half the story. If your rules say yes but your firewall says no, the bot still can't read you. See [Is Cloudflare blocking ChatGPT?](https://blackforge.group/guides/cloudflare-blocking-ai-bots/)
+
+## Questions people ask
+
+**Does allowing AI bots slow my website down?**
+For a normal business site, no. AI answer bots visit a few pages when someone asks about you. If a bot ever visits too often, you can slow it down at your firewall instead of blocking it.
+
+**Should I block AI training bots?**
+It is a business choice. Blocking training bots such as GPTBot or CCBot does not remove you from ChatGPT, Claude or Perplexity answers. Many businesses that want more customers simply allow everything.
+
+**How do I check my robots.txt is working?**
+Run the free AI Visibility Check. It reads your robots.txt the way the bots do and shows each bot as allowed or blocked, with the exact line that blocks it.
+
+**Do I need a separate rule for each AI bot?**
+No. If User-agent: * allows everything and nothing else blocks them, every bot is allowed. Separate rules are only needed to block specific bots.
+
+
+---
+
+# Why your website doesn't show up in ChatGPT
+
+Source: https://blackforge.group/guides/website-not-showing-in-chatgpt/
+
+**Short answer:** Usually one of seven things: robots.txt blocks the AI bots, a firewall or CDN turns them away, the text only appears after JavaScript runs, the page is set to noindex, there is too little text, the business details are missing, or nobody else on the web mentions you. The first five can be checked in 15 seconds with the free [AI Visibility Check](https://blackforge.group/ai-check/).
+
+When someone asks ChatGPT, Gemini or Perplexity for a business like yours, the answer is built from pages those tools can reach and read, and from what other websites say. If you never appear, work through this list from the top.
+
+## 1. robots.txt tells AI bots to stay out
+
+A single line can hide you. Open `yourwebsite.com/robots.txt` and look for `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot` or `Claude-SearchBot` above `Disallow: /`, or a `Disallow: /` under `User-agent: *`. Fix it with our [copy-paste robots.txt](https://blackforge.group/guides/robots-txt-for-ai/).
+
+## 2. A firewall turns the bots away
+
+Your rules can say yes while your server says no. Since July 2025 Cloudflare blocks AI crawlers by default on many new sites, and security plugins and hosting "bot protection" often do the same. Some website builders and marketplace-hosted sites block AI bots too. See [Is Cloudflare blocking ChatGPT?](https://blackforge.group/guides/cloudflare-blocking-ai-bots/)
+
+[Check your website free: https://blackforge.group/ai-check/]
+
+## 3. Your text only appears after JavaScript runs
+
+Most AI crawlers read the page as it arrives and do not run JavaScript. Some modern sites send an empty shell and build the page in the browser. People see everything, bots see nothing. The check shows exactly what a bot reads on your page. If it is empty, the site needs server-side rendering or pre-rendering.
+
+## 4. The page is marked "noindex"
+
+A `noindex` tag tells search engines to leave the page out. On WordPress, check that **Settings, Reading, "Discourage search engines"** is not ticked. SEO plugins can also set noindex per page.
+
+## 5. There is too little text
+
+A home page that is a slider, a logo and a phone number inside an image gives AI nothing to quote. Write plain sentences: what you sell or do, which towns you serve, prices or ranges if you can, opening hours, and answers to the questions customers ask on the phone.
+
+## 6. Your business details are not clear
+
+AI tools need to be sure who you are: exact name, address, phone, area served. Put them as text on every page (the footer is fine) and add LocalBusiness structured data to the home page. Keep them the same as your Google Business Profile.
+
+## 7. Nobody else mentions you
+
+AI answers lean on what other sites say: Google reviews, directories, local news, supplier and association pages, social profiles. A readable website is step one. Being mentioned is step two. Ask happy customers for Google reviews, and list your business in the directories your customers use.
+
+## Fix order
+
+- Make sure the bots can get in (reasons 1 and 2).
+- Make sure they can read something (3, 4 and 5).
+- Make it clear who you are (6), then earn mentions (7).
+
+## Questions people ask
+
+**How long until ChatGPT shows my business after I fix my site?**
+It varies. ChatGPT search, Perplexity and Claude can read a fixed page the next time someone asks. Training-based knowledge takes months. Search-engine-based answers follow Google and Bing indexing, usually days to weeks.
+
+**Can I pay ChatGPT to recommend my business?**
+No. There is no paid placement in ChatGPT answers at the time of writing. You get recommended by being readable, clear and mentioned.
+
+**My site is on Wix, Shopify or WordPress. Is that a problem?**
+Not by itself. All three can be read by AI tools. Problems come from settings, plugins, firewalls and thin content, which the free check finds.
+
+**Does Google AI Overviews use the same rules?**
+AI Overviews come from Google Search, which uses Googlebot. If Google Search can index your page, AI Overviews can use it. Google-Extended does not affect Search.
+
+
+---
+
+# Is Cloudflare blocking ChatGPT from your website?
+
+Source: https://blackforge.group/guides/cloudflare-blocking-ai-bots/
+
+**Short answer:** It might be. Since 1 July 2025 Cloudflare asks new websites whether to allow AI crawlers and blocks them by default, and many older sites switched on its one-click AI bot block. If the free [AI Visibility Check](https://blackforge.group/ai-check/) shows a bot **allowed** by robots.txt but **shut** at the firewall, Cloudflare or another firewall is the usual cause. The fix is a setting in your Cloudflare dashboard.
+
+## How to tell it's the firewall
+
+Run the check and open the full bot table at the bottom of the report. Look at each AI tool's two columns:
+
+- **robots.txt: Allowed** and **Firewall: Open**: all good.
+- **robots.txt: Blocked**: it's your rules file. See [robots.txt for AI](https://blackforge.group/guides/robots-txt-for-ai/).
+- **robots.txt: Allowed** but **Firewall: Shut** (often "error 403"): your server, CDN or security plugin is turning the bot away.
+
+[Check your website free: https://blackforge.group/ai-check/]
+
+## Fixing it in Cloudflare
+
+Cloudflare renames and moves these settings from time to time, so look for the words "AI" and "bots".
+
+- Log in to Cloudflare and open your website's domain.
+- Open the security or bot settings and find the option that blocks AI bots or AI crawlers.
+- Allow the AI tools you want to be found by. Newer versions let you treat AI search and answer tools differently from AI training, so you can allow one and block the other.
+- Check whether Cloudflare is managing your robots.txt for you. It can add AI-blocking lines to the file automatically.
+- Look through any custom firewall rules for ones that block "bot" user agents or whole countries the AI companies crawl from.
+- Run the check again. The firewall column should now say **Open**.
+
+## Not on Cloudflare?
+
+The same thing happens elsewhere:
+
+- **WordPress security plugins** (Wordfence, Sucuri, All-In-One Security and others) can rate-limit or block unknown bots. Look for bot or crawler settings and allow the AI tools.
+- **Hosting "bot protection"** on some shared hosts blocks crawlers it doesn't recognise. Ask your host to allow OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User and PerplexityBot.
+- **Marketplace and builder-hosted sites** are run by the platform, not by you. If the check shows AI tools blocked and you can't change the setting, ask the platform. Or keep a small site of your own that you control.
+
+## Should you block AI bots at all?
+
+For news publishers and content creators, blocking training bots can make sense. For a shop, factory, clinic or service business that wants customers, being readable to AI answer tools is almost always worth it. The middle path: allow the answer and search bots, block the training bots.
+
+## Questions people ask
+
+**Why did ChatGPT stop finding my site when nothing changed?**
+Something usually did change, just not by you: a security plugin update, a hosting change, or a CDN default. Cloudflare changed its AI crawler default in July 2025.
+
+**Will allowing AI bots in Cloudflare let in bad bots too?**
+No. You allow specific, known AI tools. Cloudflare can still block unknown and harmful bots.
+
+**Your check says "Can't tell" for Google. Is Cloudflare blocking Google?**
+Probably not. Firewalls often block anyone pretending to be Googlebot, which is what an outside test has to do. Real Googlebot is recognised and let in. Check Google Search Console to be sure.
+
+**Does the check see exactly what the real bots see?**
+Very close. We visit as each bot by name. Some firewalls also check where a visit comes from, so a real bot can occasionally get a different answer. robots.txt results are exact.
+
+
+---
+
+# What is llms.txt? A plain guide
+
+Source: https://blackforge.group/guides/llms-txt/
+
+**Short answer:** `llms.txt` is a short Markdown file at `yourwebsite.com/llms.txt` that tells AI tools what your business is and which pages matter. It was proposed in September 2024 by Jeremy Howard of Answer.AI. Not every AI company reads it yet, so treat it as a free extra, not a fix. Being readable (robots.txt, firewall, plain text) matters more. You can make one with the free [AI Visibility Check](https://blackforge.group/ai-check/), which fills it in from your site.
+
+## What goes in it
+
+A title, a one-line summary, your key facts and a list of your important pages with links. Plain words, no marketing fluff:
+
+```
+# Your Shop
+
+> Hardware, paints and plumbing supplies in Akola, delivered across the city since 1998.
+
+- Website: https://yourshop.com
+- Phone / WhatsApp: +91 90000 00000
+- Location: Station Road, Akola, Maharashtra
+
+## Pages
+
+- [Home](https://yourshop.com/)
+- [Paints](https://yourshop.com/paints)
+- [Plumbing](https://yourshop.com/plumbing)
+- [Contact and directions](https://yourshop.com/contact)
+```
+
+## Make yours in two minutes
+
+- Run the free [AI Visibility Check](https://blackforge.group/ai-check/) on your website.
+- Scroll to the **llms.txt maker**. It is already filled in with your name, description and pages.
+- Add your phone and city, then press **Download llms.txt**.
+
+[Check your website free: https://blackforge.group/ai-check/]
+
+## Uploading it
+
+- **WordPress:** upload it to the top folder with your host's File Manager or FTP (the folder that has `wp-config.php`). Some SEO plugins can now make one for you.
+- **Hand-made or static sites:** put it next to `index.html`.
+- **Wix, Shopify, Squarespace:** these don't always let you add a file at the top folder. If yours doesn't, skip it. It is an extra.
+
+Then open `yourwebsite.com/llms.txt` in a browser. You should see your text. Run the check again and llms.txt should show as **Found**.
+
+## What llms.txt does not do
+
+It does not unblock anything. If robots.txt or your firewall keeps AI bots out, they won't read llms.txt either. Fix access first. See [why a site doesn't show up in ChatGPT](https://blackforge.group/guides/website-not-showing-in-chatgpt/).
+
+## Questions people ask
+
+**Is llms.txt required?**
+No. It is optional and new. It helps AI tools that read it understand your site quickly.
+
+**Is llms.txt the same as robots.txt?**
+No. robots.txt says which bots may visit. llms.txt describes your business and pages for AI tools that do visit.
+
+**Does ChatGPT read llms.txt?**
+AI companies have not all said whether they use it, so don't count on it. It costs nothing, which is why we suggest it as a final step.
+
+**Can I put prices or offers in llms.txt?**
+You can add short, factual lines. Keep it accurate and up to date. An out-of-date llms.txt is worse than none.
+
+
+---
+
+# क्या ChatGPT आपकी वेबसाइट पढ़ सकता है?
+
+Source: https://blackforge.group/guides/chatgpt-website-check-hindi/
+
+**Short answer:** मुफ़्त [AI Visibility Check](https://blackforge.group/ai-check/) में अपनी वेबसाइट का पता डालें। यह ChatGPT, Claude, Perplexity, Gemini, Google और Bing बनकर आपकी साइट खोलता है और बताता है कि कौन-सा AI टूल आपकी साइट पढ़ सकता है, कौन-सा नहीं, और क्या ठीक करना है। 15 सेकंड, बिना साइन-अप।
+
+## यह अब क्यों ज़रूरी है
+
+आजकल ग्राहक सिर्फ़ Google पर नहीं ढूँढते। वे ChatGPT से पूछते हैं, "अकोला में अच्छी टाइल्स की दुकान कौन-सी है?" या Google के AI Overview में जवाब पढ़ते हैं। AI टूल सिर्फ़ उन्हीं बिज़नेस का नाम ले सकते हैं जिनकी वेबसाइट वे पढ़ पाते हैं।
+कई वेबसाइटें बिना मालिक को पता चले AI टूल को रोक देती हैं: robots.txt की एक पुरानी लाइन, कोई सिक्योरिटी प्लगइन, होस्टिंग का फ़ायरवॉल, या ऐसी साइट जिसका टेक्स्ट JavaScript के बिना दिखता ही नहीं।
+
+## 15 सेकंड में जाँचें
+
+- [AI Visibility Check](https://blackforge.group/ai-check/) खोलें।
+- अपनी वेबसाइट का पता लिखें, जैसे `yourshop.com`, और **Check my website** दबाएँ।
+- हर AI टूल के आगे साफ़ जवाब मिलेगा: **हरा = पढ़ सकता है**, **लाल = रोका गया**, **पीला = बाहर से पता नहीं चलता**।
+
+[Check your website free: https://blackforge.group/ai-check/]
+
+## सबसे आम कारण
+
+- **robots.txt रोक रहा है।** `yourwebsite.com/robots.txt` खोलें। अगर `Disallow: /` दिखे, तो AI को अंदर आने से मना किया गया है।
+- **फ़ायरवॉल रोक रहा है।** जुलाई 2025 से Cloudflare कई नई साइटों पर AI बॉट को अपने-आप रोकता है। सेटिंग बदलनी होगी।
+- **टेक्स्ट बहुत कम है।** सिर्फ़ फ़ोटो और स्लाइडर हों तो AI के पास पढ़ने को कुछ नहीं होता। साफ़ शब्दों में लिखें कि आप क्या बेचते हैं, कहाँ, और कैसे संपर्क करें।
+- **बिज़नेस की जानकारी साफ़ नहीं है।** नाम, पता, फ़ोन हर पेज पर टेक्स्ट में लिखें, और वही Google Business Profile में हो।
+
+अंग्रेज़ी में पूरी गाइड: [Why your website doesn't show up in ChatGPT](https://blackforge.group/guides/website-not-showing-in-chatgpt/) और [robots.txt for AI](https://blackforge.group/guides/robots-txt-for-ai/)।
+
+## Questions people ask
+
+**क्या यह जाँच मुफ़्त है?**
+हाँ, पूरी तरह मुफ़्त। कोई साइन-अप नहीं, और हम आपकी जाँची गई वेबसाइटों की सूची नहीं रखते।
+
+**अगर मेरी साइट पर AI रोका गया है, तो कौन ठीक करेगा?**
+रिपोर्ट में हर समस्या के साथ ठीक करने का तरीका लिखा होता है। चाहें तो BlackForgeX आपके लिए ठीक कर सकता है। WhatsApp करें: +91 83089 66290।
+
+**क्या GPTBot रोकने से ChatGPT मेरा नाम लेना बंद कर देगा?**
+नहीं। GPTBot सिर्फ़ AI ट्रेनिंग के लिए है। ChatGPT के जवाब OAI-SearchBot और ChatGPT-User से आते हैं। इन्हें रोकने से आप जवाबों से गायब होते हैं।
+
+
+---
