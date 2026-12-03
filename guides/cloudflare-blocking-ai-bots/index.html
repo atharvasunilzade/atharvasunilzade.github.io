@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Is Cloudflare Blocking ChatGPT From Your Website? How to Check and Fix | BlackForgeX</title>
+  <meta name="description" content="Since July 2025 Cloudflare blocks AI crawlers by default on many new sites. Here is how to see if Cloudflare or another firewall blocks ChatGPT, Claude or Perplexity, and how to allow them." />
+  <meta name="robots" content="index, follow, max-snippet:-1" />
+  <link rel="canonical" href="https://blackforge.group/guides/cloudflare-blocking-ai-bots/" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>(function(){try{var t=localStorage.getItem("bf-theme");}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BlackForgeX Pvt. Ltd." />
+  <meta property="og:title" content="Is Cloudflare Blocking ChatGPT From Your Website? How to Check and Fix | BlackForgeX" />
+  <meta property="og:description" content="Since July 2025 Cloudflare blocks AI crawlers by default on many new sites. Here is how to see if Cloudflare or another firewall blocks ChatGPT, Claude or Perplexity, and how to allow them." />
+  <meta property="og:url" content="https://blackforge.group/guides/cloudflare-blocking-ai-bots/" />
+  <meta property="og:image" content="https://blackforge.group/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Is Cloudflare blocking ChatGPT from your website?",
+  "description": "Since July 2025 Cloudflare blocks AI crawlers by default on many new sites. Here is how to see if Cloudflare or another firewall blocks ChatGPT, Claude or Perplexity, and how to allow them.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "mainEntityOfPage": "https://blackforge.group/guides/cloudflare-blocking-ai-bots/",
+  "author": {
+    "@type": "Organization",
+    "name": "BlackForgeX Pvt. Ltd.",
+    "url": "https://blackforge.group"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BlackForgeX Pvt. Ltd.",
+    "url": "https://blackforge.group"
+  },
+  "image": "https://blackforge.group/assets/og.png",
+  "abstract": "It might be. Since 1 July 2025 Cloudflare asks new websites whether to allow AI crawlers and blocks them by default, and many older sites switched on its one-click AI bot block. If the free AI Visibility Check shows a bot allowed by robots.txt but shut at the firewall, Cloudflare or another firewall is the usual cause. The fix is a setting in your Cloudflare dashboard."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why did ChatGPT stop finding my site when nothing changed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Something usually did change, just not by you: a security plugin update, a hosting change, or a CDN default. Cloudflare changed its AI crawler default in July 2025."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will allowing AI bots in Cloudflare let in bad bots too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You allow specific, known AI tools. Cloudflare can still block unknown and harmful bots."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Your check says \"Can't tell\" for Google. Is Cloudflare blocking Google?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Probably not. Firewalls often block anyone pretending to be Googlebot, which is what an outside test has to do. Real Googlebot is recognised and let in. Check Google Search Console to be sure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the check see exactly what the real bots see?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Very close. We visit as each bot by name. Some firewalls also check where a visit comes from, so a real bot can occasionally get a different answer. robots.txt results are exact."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "BlackForgeX",
+      "item": "https://blackforge.group/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://blackforge.group/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Is Cloudflare blocking ChatGPT from your website?",
+      "item": "https://blackforge.group/guides/cloudflare-blocking-ai-bots/"
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="/assets/fonts/SpaceGrotesk-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/ai-check.css" />
+  <link rel="stylesheet" href="/assets/css/guides.css" />
+</head>
+<body class="aic gd" data-no-popup>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/">
+        <svg class="logo-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#14171c" stroke="#242a31"/>
+          <path d="M20 40h24l-4 8H24l-4-8z" fill="url(#g)"/>
+          <path d="M16 30h32v8H16z" fill="url(#g)"/>
+          <path d="M30 16h10v14H30z" fill="url(#g)"/>
+          <circle cx="35" cy="22" r="3" fill="#0a0b0d"/>
+          <defs><linearGradient id="g" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>
+        </svg>
+        Black<b>ForgeX</b>
+      </a>
+      <ul class="nav-links" style="margin-left:auto">
+        <li><a href="/">Home</a></li>
+        <li><a href="/services.html">Services</a></li>
+        <li><a href="/products.html">Products</a></li>
+        <li><a href="/ai-check/">Free AI Check</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li class="nav-cta"><a class="btn btn-primary" href="/contact.html">Start a project</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Light / dark">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="g-art wrap">
+      <nav class="g-crumb" aria-label="Breadcrumb"><a href="/guides/">Guides</a><span aria-hidden="true">/</span><a href="/ai-check/">Free AI Visibility Check</a></nav>
+      <h1>Is Cloudflare blocking ChatGPT from your website?</h1>
+      <p class="g-meta">BlackForgeX · Updated 3 December 2026</p>
+      <div class="g-short"><b>Short answer</b><p>It might be. Since 1 July 2025 Cloudflare asks new websites whether to allow AI crawlers and blocks them by default, and many older sites switched on its one-click AI bot block. If the free <a href="/ai-check/">AI Visibility Check</a> shows a bot <b>allowed</b> by robots.txt but <b>shut</b> at the firewall, Cloudflare or another firewall is the usual cause. The fix is a setting in your Cloudflare dashboard.</p></div>
+
+<h2>How to tell it's the firewall</h2>
+<p>Run the check and open the full bot table at the bottom of the report. Look at each AI tool's two columns:</p>
+<ul>
+  <li><b>robots.txt: Allowed</b> and <b>Firewall: Open</b>: all good.</li>
+  <li><b>robots.txt: Blocked</b>: it's your rules file. See <a href="/guides/robots-txt-for-ai/">robots.txt for AI</a>.</li>
+  <li><b>robots.txt: Allowed</b> but <b>Firewall: Shut</b> (often "error 403"): your server, CDN or security plugin is turning the bot away.</li>
+</ul>
+<form class="g-check" action="/ai-check/" method="get">
+  <label for="g-url-4">Check your website now</label>
+  <div class="aic-row">
+    <input id="g-url-4" name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="for example: yourshop.com" required />
+    <button class="btn btn-primary" type="submit">Check my website</button>
+  </div>
+  <p>Free, no sign-up, about 15 seconds.</p>
+</form>
+
+<h2>Fixing it in Cloudflare</h2>
+<p>Cloudflare renames and moves these settings from time to time, so look for the words "AI" and "bots".</p>
+<ol>
+  <li>Log in to Cloudflare and open your website's domain.</li>
+  <li>Open the security or bot settings and find the option that blocks AI bots or AI crawlers.</li>
+  <li>Allow the AI tools you want to be found by. Newer versions let you treat AI search and answer tools differently from AI training, so you can allow one and block the other.</li>
+  <li>Check whether Cloudflare is managing your robots.txt for you. It can add AI-blocking lines to the file automatically.</li>
+  <li>Look through any custom firewall rules for ones that block "bot" user agents or whole countries the AI companies crawl from.</li>
+  <li>Run the check again. The firewall column should now say <b>Open</b>.</li>
+</ol>
+
+<h2>Not on Cloudflare?</h2>
+<p>The same thing happens elsewhere:</p>
+<ul>
+  <li><b>WordPress security plugins</b> (Wordfence, Sucuri, All-In-One Security and others) can rate-limit or block unknown bots. Look for bot or crawler settings and allow the AI tools.</li>
+  <li><b>Hosting "bot protection"</b> on some shared hosts blocks crawlers it doesn't recognise. Ask your host to allow OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User and PerplexityBot.</li>
+  <li><b>Marketplace and builder-hosted sites</b> are run by the platform, not by you. If the check shows AI tools blocked and you can't change the setting, ask the platform. Or keep a small site of your own that you control.</li>
+</ul>
+
+<h2>Should you block AI bots at all?</h2>
+<p>For news publishers and content creators, blocking training bots can make sense. For a shop, factory, clinic or service business that wants customers, being readable to AI answer tools is almost always worth it. The middle path: allow the answer and search bots, block the training bots.</p>
+
+      <section class="g-faq">
+        <h2>Questions people ask</h2>
+        <details><summary>Why did ChatGPT stop finding my site when nothing changed?</summary><p>Something usually did change, just not by you: a security plugin update, a hosting change, or a CDN default. Cloudflare changed its AI crawler default in July 2025.</p></details><details><summary>Will allowing AI bots in Cloudflare let in bad bots too?</summary><p>No. You allow specific, known AI tools. Cloudflare can still block unknown and harmful bots.</p></details><details><summary>Your check says &quot;Can&#x27;t tell&quot; for Google. Is Cloudflare blocking Google?</summary><p>Probably not. Firewalls often block anyone pretending to be Googlebot, which is what an outside test has to do. Real Googlebot is recognised and let in. Check Google Search Console to be sure.</p></details><details><summary>Does the check see exactly what the real bots see?</summary><p>Very close. We visit as each bot by name. Some firewalls also check where a visit comes from, so a real bot can occasionally get a different answer. robots.txt results are exact.</p></details>
+      </section>
+      <section class="g-more">
+        <h2>More guides</h2>
+        <ul><li><a href="/guides/can-chatgpt-read-my-website/">How to check if ChatGPT can read your website</a></li><li><a href="/guides/robots-txt-for-ai/">robots.txt for AI: allow ChatGPT, Claude, Perplexity and Gemini</a></li><li><a href="/guides/website-not-showing-in-chatgpt/">Why your website doesn&#x27;t show up in ChatGPT</a></li><li><a href="/guides/llms-txt/">What is llms.txt? A plain guide</a></li></ul>
+      </section>
+    </article>
+  <section class="close-band">
+    <div class="wrap">
+      <div>
+        <h2>Want us to fix it for you?</h2>
+        <p>BlackForgeX makes business websites readable to ChatGPT, Gemini, Perplexity and Google, usually in a day or two.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-light" href="https://wa.me/918308966290?text=Hi%20BlackForgeX%2C%20I%20would%20like%20help%20making%20my%20website%20readable%20to%20AI%20tools." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="btn btn-ghost-w" href="tel:+918308966290">Call +91 83089 66290</a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/" style="margin-bottom:14px;">
+            <svg class="logo-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="#14171c" stroke="#242a31"/>
+              <path d="M20 40h24l-4 8H24l-4-8z" fill="url(#fg)"/><path d="M16 30h32v8H16z" fill="url(#fg)"/>
+              <path d="M30 16h10v14H30z" fill="url(#fg)"/><circle cx="35" cy="22" r="3" fill="#0a0b0d"/>
+              <defs><linearGradient id="fg" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>
+            </svg> Black<b>ForgeX</b>
+          </a>
+          <p>BlackForgeX Pvt. Ltd. — a software development company building and supporting custom software and tailored solutions from Akola, India.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="/about.html">About us</a>
+          <a href="/services.html">Services</a>
+          <a href="/products.html">Products</a>
+          <a href="/ai-check/">Free AI Visibility Check</a>
+          <a href="/guides/">AI visibility guides</a>
+          <a href="/hub.html">BlackForgeX Hub</a>
+          <a href="/dealdesk.html">DealDesk</a>
+          <a href="/contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <a href="mailto:info@blackforge.group">info@blackforge.group</a>
+          <a href="tel:+918308966290">+91 83089 66290</a>
+          <a>Akola, Maharashtra, India</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> BlackForgeX Pvt. Ltd. All rights reserved.</span>
+        <span>Forged with precision ⚒</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/guides.js"></script>
+</body>
+</html>

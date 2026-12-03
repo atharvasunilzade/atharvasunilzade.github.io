@@ -1,0 +1,62 @@
+/* AI visibility guides: reading pages that sit on the AI-check tokens (light by default, dark switch) */
+.gd .g-art { max-width: 780px; padding-top: 34px; padding-bottom: 50px; }
+.g-crumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: .9rem; color: var(--muted); margin-bottom: 18px; }
+.g-crumb a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.g-crumb a:hover { color: var(--text); }
+.gd h1 { font-size: clamp(2rem, 4.6vw, 2.9rem); line-height: 1.08; letter-spacing: -.03em; font-weight: 700; }
+.g-meta { color: var(--faint); font-size: .9rem; margin-top: 12px; }
+.g-short { margin: 26px 0 8px; padding: 20px 22px; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--border); }
+.g-short > b { font-family: var(--font-head); font-size: 1rem; }
+.g-short p { margin-top: 6px; font-size: 1.08rem; line-height: 1.65; color: var(--text); }
+.g-art h2 { font-size: 1.5rem; letter-spacing: -.02em; margin: 40px 0 12px; line-height: 1.2; }
+.g-art p, .g-art li { font-size: 1.04rem; line-height: 1.72; color: var(--muted); }
+.g-art p + p { margin-top: 12px; }
+.g-art p b, .g-art li b { color: var(--text); font-weight: 600; }
+.g-art ul, .g-art ol { margin: 12px 0 12px 22px; }
+.g-art ul { list-style: disc; } .g-art ol { list-style: decimal; }
+.g-art li { margin: 6px 0; padding-left: 4px; }
+.g-art a { color: var(--ember-3); text-decoration: underline; text-underline-offset: 3px; }
+.g-art code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; background: var(--code-bg); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; color: var(--text); overflow-wrap: anywhere; }
+.g-art .codebox { margin: 12px 0; }
+.g-art .codebox pre { font: .9rem/1.6 ui-monospace, Consolas, monospace; }
+.g-art .tbl { margin: 14px 0; }
+.g-art .tbl td { color: var(--muted); font-size: .95rem; }
+.g-ok { color: var(--ok) !important; } .g-bad { color: var(--bad) !important; } .g-warn { color: var(--warn) !important; }
+
+/* the checker, inside every guide */
+.g-check { margin: 30px 0; padding: 22px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 18px 40px -30px rgba(0,0,0,.45); }
+.g-check label { display: block; font: 700 1.2rem var(--font-head); color: var(--text); margin: 0 0 12px 2px; letter-spacing: -.01em; }
+.g-check .aic-row input { font-size: 1.12rem; }
+.g-check p { font-size: .9rem !important; margin-top: 10px; color: var(--faint) !important; }
+
+.g-faq { margin-top: 44px; }
+.g-faq details { border-top: 1px solid var(--border); }
+.g-faq details:last-child { border-bottom: 1px solid var(--border); }
+.g-faq summary { cursor: pointer; padding: 15px 0; font: 600 1.05rem var(--font-head); color: var(--text); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.g-faq summary::-webkit-details-marker { display: none; }
+.g-faq summary::after { content: "+"; color: var(--ember); font-size: 1.3rem; line-height: 1; transition: transform .25s; }
+.g-faq details[open] summary::after { transform: rotate(45deg); }
+.g-faq details p { padding: 0 0 16px; }
+.g-more { margin-top: 40px; }
+.g-more ul { list-style: none; margin-left: 0; }
+.g-more li { padding: 10px 0; border-top: 1px solid var(--border); }
+
+/* guides index */
+.g-index { padding-top: 44px; padding-bottom: 60px; }
+.g-index > h1, .g-index > .lead { text-align: center; }
+.g-index > .lead { color: var(--muted); font-size: 1.1rem; margin: 14px auto 0; max-width: 560px; }
+.g-index .g-check { max-width: 700px; margin: 28px auto 36px; }
+.g-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.g-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: border-color .2s, transform .2s; }
+.g-card:hover { border-color: var(--ember); transform: translateY(-2px); }
+.g-card h2 { font-size: 1.2rem; line-height: 1.3; letter-spacing: -.01em; }
+.g-card p { color: var(--muted); font-size: .96rem; flex: 1; }
+.g-card span { color: var(--ember-3); font-weight: 600; font-size: .95rem; }
+html[lang="hi"] .g-art p, html[lang="hi"] .g-art li, .g-card[lang="hi"] { font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", var(--font-body); }
+
+@media (max-width: 720px) { .g-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .g-check { padding: 16px; }
+  .g-check .aic-row { flex-wrap: wrap; } .g-check .aic-row input { flex-basis: 100%; } .g-check .aic-row .btn { width: 100%; }
+  .g-art h2 { font-size: 1.3rem; }
+}

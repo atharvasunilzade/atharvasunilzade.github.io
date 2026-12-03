@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>robots.txt for AI: Allow ChatGPT, Claude, Perplexity and Gemini (Copy-Paste) | BlackForgeX</title>
+  <meta name="description" content="Copy-paste robots.txt rules to let ChatGPT, Claude, Perplexity, Gemini and Google read your website, or to stay in AI answers while opting out of AI training. Full list of AI bot names." />
+  <meta name="robots" content="index, follow, max-snippet:-1" />
+  <link rel="canonical" href="https://blackforge.group/guides/robots-txt-for-ai/" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>(function(){try{var t=localStorage.getItem("bf-theme");}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");})();</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BlackForgeX Pvt. Ltd." />
+  <meta property="og:title" content="robots.txt for AI: Allow ChatGPT, Claude, Perplexity and Gemini (Copy-Paste) | BlackForgeX" />
+  <meta property="og:description" content="Copy-paste robots.txt rules to let ChatGPT, Claude, Perplexity, Gemini and Google read your website, or to stay in AI answers while opting out of AI training. Full list of AI bot names." />
+  <meta property="og:url" content="https://blackforge.group/guides/robots-txt-for-ai/" />
+  <meta property="og:image" content="https://blackforge.group/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "robots.txt for AI: allow ChatGPT, Claude, Perplexity and Gemini",
+  "description": "Copy-paste robots.txt rules to let ChatGPT, Claude, Perplexity, Gemini and Google read your website, or to stay in AI answers while opting out of AI training. Full list of AI bot names.",
+  "inLanguage": "en",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "mainEntityOfPage": "https://blackforge.group/guides/robots-txt-for-ai/",
+  "author": {
+    "@type": "Organization",
+    "name": "BlackForgeX Pvt. Ltd.",
+    "url": "https://blackforge.group"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "BlackForgeX Pvt. Ltd.",
+    "url": "https://blackforge.group"
+  },
+  "image": "https://blackforge.group/assets/og.png",
+  "abstract": "To let AI answer tools read your website, your robots.txt must not disallow their bots. The simplest safe file is User-agent: * with Allow: / and a Sitemap: line. If you want to appear in AI answers but not be used for AI training, block only the training bots (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) and leave the rest open."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does allowing AI bots slow my website down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a normal business site, no. AI answer bots visit a few pages when someone asks about you. If a bot ever visits too often, you can slow it down at your firewall instead of blocking it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I block AI training bots?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a business choice. Blocking training bots such as GPTBot or CCBot does not remove you from ChatGPT, Claude or Perplexity answers. Many businesses that want more customers simply allow everything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check my robots.txt is working?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run the free AI Visibility Check. It reads your robots.txt the way the bots do and shows each bot as allowed or blocked, with the exact line that blocks it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a separate rule for each AI bot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. If User-agent: * allows everything and nothing else blocks them, every bot is allowed. Separate rules are only needed to block specific bots."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "BlackForgeX",
+      "item": "https://blackforge.group/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://blackforge.group/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "robots.txt for AI: allow ChatGPT, Claude, Perplexity and Gemini",
+      "item": "https://blackforge.group/guides/robots-txt-for-ai/"
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="/assets/fonts/SpaceGrotesk-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/css/ai-check.css" />
+  <link rel="stylesheet" href="/assets/css/guides.css" />
+</head>
+<body class="aic gd" data-no-popup>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/">
+        <svg class="logo-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#14171c" stroke="#242a31"/>
+          <path d="M20 40h24l-4 8H24l-4-8z" fill="url(#g)"/>
+          <path d="M16 30h32v8H16z" fill="url(#g)"/>
+          <path d="M30 16h10v14H30z" fill="url(#g)"/>
+          <circle cx="35" cy="22" r="3" fill="#0a0b0d"/>
+          <defs><linearGradient id="g" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>
+        </svg>
+        Black<b>ForgeX</b>
+      </a>
+      <ul class="nav-links" style="margin-left:auto">
+        <li><a href="/">Home</a></li>
+        <li><a href="/services.html">Services</a></li>
+        <li><a href="/products.html">Products</a></li>
+        <li><a href="/ai-check/">Free AI Check</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li class="nav-cta"><a class="btn btn-primary" href="/contact.html">Start a project</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Light / dark">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article class="g-art wrap">
+      <nav class="g-crumb" aria-label="Breadcrumb"><a href="/guides/">Guides</a><span aria-hidden="true">/</span><a href="/ai-check/">Free AI Visibility Check</a></nav>
+      <h1>robots.txt for AI: allow ChatGPT, Claude, Perplexity and Gemini</h1>
+      <p class="g-meta">BlackForgeX · Updated 3 December 2026</p>
+      <div class="g-short"><b>Short answer</b><p>To let AI answer tools read your website, your robots.txt must not disallow their bots. The simplest safe file is <code>User-agent: *</code> with <code>Allow: /</code> and a <code>Sitemap:</code> line. If you want to appear in AI answers but not be used for AI training, block only the training bots (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) and leave the rest open.</p></div>
+
+<h2>Where robots.txt lives</h2>
+<p>It is a plain text file at the top of your website: <code>yourwebsite.com/robots.txt</code>. Bots read it before anything else. On WordPress it is usually made by an SEO plugin such as Yoast or Rank Math, which let you edit it. On Wix, Shopify and Squarespace it is in the SEO settings. On a hand-made site it is a file in the top folder.</p>
+
+<h2>Option A: let every bot in</h2>
+<p>Best for most shops, clinics, factories and service businesses that want to be found anywhere.</p>
+<div class="codebox"><pre>User-agent: *
+Allow: /
+
+Sitemap: https://yourwebsite.com/sitemap.xml</pre><button type="button" data-copytext>Copy</button></div>
+
+<h2>Option B: show up in AI answers, but opt out of AI training</h2>
+<p>Training bots collect pages to build future AI models. Answer bots read your pages when someone asks a question. You can say no to the first and yes to the second.</p>
+<div class="codebox"><pre>User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://yourwebsite.com/sitemap.xml</pre><button type="button" data-copytext>Copy</button></div>
+<p>Google says <code>Google-Extended</code> does not affect whether you appear or rank in Google Search. Google's AI Overviews come from normal Google Search crawling (Googlebot).</p>
+<form class="g-check" action="/ai-check/" method="get">
+  <label for="g-url-2">Check your website now</label>
+  <div class="aic-row">
+    <input id="g-url-2" name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="for example: yourshop.com" required />
+    <button class="btn btn-primary" type="submit">Check my website</button>
+  </div>
+  <p>Free, no sign-up, about 15 seconds.</p>
+</form>
+
+<h2>The AI bots, in one list</h2>
+<div class="tbl"><table>
+<thead><tr><th>Bot name (User-agent)</th><th>Company</th><th>What it is for</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Answer tools: read your site when people ask a question</td></tr>
+<tr><td><b>OAI-SearchBot</b></td><td>OpenAI</td><td>ChatGPT search answers</td></tr>
+<tr><td><b>ChatGPT-User</b></td><td>OpenAI</td><td>ChatGPT opening a page for a user</td></tr>
+<tr><td><b>Claude-SearchBot</b></td><td>Anthropic</td><td>Claude search answers</td></tr>
+<tr><td><b>Claude-User</b></td><td>Anthropic</td><td>Claude opening a page for a user</td></tr>
+<tr><td><b>PerplexityBot</b></td><td>Perplexity</td><td>Perplexity search answers</td></tr>
+<tr><td><b>Perplexity-User</b></td><td>Perplexity</td><td>Perplexity opening a page for a user</td></tr>
+<tr><td><b>DuckAssistBot</b></td><td>DuckDuckGo</td><td>DuckDuckGo AI answers</td></tr>
+<tr class="grp"><td colspan="3">Search engines: also feed AI Overviews, Gemini and Copilot</td></tr>
+<tr><td><b>Googlebot</b></td><td>Google</td><td>Google Search and AI Overviews</td></tr>
+<tr><td><b>bingbot</b></td><td>Microsoft</td><td>Bing and Microsoft Copilot</td></tr>
+<tr class="grp"><td colspan="3">Training: blocking these is your choice</td></tr>
+<tr><td><b>GPTBot</b></td><td>OpenAI</td><td>Training OpenAI models</td></tr>
+<tr><td><b>ClaudeBot</b></td><td>Anthropic</td><td>Training Claude models</td></tr>
+<tr><td><b>Google-Extended</b></td><td>Google</td><td>A rule name only: use of your pages for Gemini</td></tr>
+<tr><td><b>Applebot-Extended</b></td><td>Apple</td><td>A rule name only: use of your pages for Apple Intelligence</td></tr>
+<tr><td><b>meta-externalagent</b></td><td>Meta</td><td>Meta AI</td></tr>
+<tr><td><b>Amazonbot</b></td><td>Amazon</td><td>Alexa and Amazon AI</td></tr>
+<tr><td><b>CCBot</b></td><td>Common Crawl</td><td>Open web archive used to train many AI models</td></tr>
+<tr><td><b>Bytespider</b></td><td>ByteDance</td><td>ByteDance AI</td></tr>
+</tbody></table></div>
+
+<h2>Mistakes we see most</h2>
+<ul>
+  <li><b>A leftover <code>Disallow: /</code></b> under <code>User-agent: *</code> from when the site was being built. It hides you from every search engine and AI.</li>
+  <li><b>WordPress "Discourage search engines"</b> ticked under Settings, Reading. It adds a noindex tag to every page.</li>
+  <li><b>The file in the wrong place.</b> It only works at the top: <code>/robots.txt</code>, not <code>/blog/robots.txt</code>.</li>
+  <li><b>Thinking robots.txt is a lock.</b> It is a request. Well-behaved bots follow it. Perplexity says its <code>Perplexity-User</code> fetcher, which acts for a person, generally does not. And a firewall can still block a bot your robots.txt allows.</li>
+</ul>
+<p>robots.txt is only half the story. If your rules say yes but your firewall says no, the bot still can't read you. See <a href="/guides/cloudflare-blocking-ai-bots/">Is Cloudflare blocking ChatGPT?</a></p>
+
+      <section class="g-faq">
+        <h2>Questions people ask</h2>
+        <details><summary>Does allowing AI bots slow my website down?</summary><p>For a normal business site, no. AI answer bots visit a few pages when someone asks about you. If a bot ever visits too often, you can slow it down at your firewall instead of blocking it.</p></details><details><summary>Should I block AI training bots?</summary><p>It is a business choice. Blocking training bots such as GPTBot or CCBot does not remove you from ChatGPT, Claude or Perplexity answers. Many businesses that want more customers simply allow everything.</p></details><details><summary>How do I check my robots.txt is working?</summary><p>Run the free AI Visibility Check. It reads your robots.txt the way the bots do and shows each bot as allowed or blocked, with the exact line that blocks it.</p></details><details><summary>Do I need a separate rule for each AI bot?</summary><p>No. If User-agent: * allows everything and nothing else blocks them, every bot is allowed. Separate rules are only needed to block specific bots.</p></details>
+      </section>
+      <section class="g-more">
+        <h2>More guides</h2>
+        <ul><li><a href="/guides/can-chatgpt-read-my-website/">How to check if ChatGPT can read your website</a></li><li><a href="/guides/website-not-showing-in-chatgpt/">Why your website doesn&#x27;t show up in ChatGPT</a></li><li><a href="/guides/cloudflare-blocking-ai-bots/">Is Cloudflare blocking ChatGPT from your website?</a></li><li><a href="/guides/llms-txt/">What is llms.txt? A plain guide</a></li></ul>
+      </section>
+    </article>
+  <section class="close-band">
+    <div class="wrap">
+      <div>
+        <h2>Want us to fix it for you?</h2>
+        <p>BlackForgeX makes business websites readable to ChatGPT, Gemini, Perplexity and Google, usually in a day or two.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-light" href="https://wa.me/918308966290?text=Hi%20BlackForgeX%2C%20I%20would%20like%20help%20making%20my%20website%20readable%20to%20AI%20tools." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="btn btn-ghost-w" href="tel:+918308966290">Call +91 83089 66290</a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/" style="margin-bottom:14px;">
+            <svg class="logo-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="#14171c" stroke="#242a31"/>
+              <path d="M20 40h24l-4 8H24l-4-8z" fill="url(#fg)"/><path d="M16 30h32v8H16z" fill="url(#fg)"/>
+              <path d="M30 16h10v14H30z" fill="url(#fg)"/><circle cx="35" cy="22" r="3" fill="#0a0b0d"/>
+              <defs><linearGradient id="fg" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>
+            </svg> Black<b>ForgeX</b>
+          </a>
+          <p>BlackForgeX Pvt. Ltd. — a software development company building and supporting custom software and tailored solutions from Akola, India.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="/about.html">About us</a>
+          <a href="/services.html">Services</a>
+          <a href="/products.html">Products</a>
+          <a href="/ai-check/">Free AI Visibility Check</a>
+          <a href="/guides/">AI visibility guides</a>
+          <a href="/hub.html">BlackForgeX Hub</a>
+          <a href="/dealdesk.html">DealDesk</a>
+          <a href="/contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <a href="mailto:info@blackforge.group">info@blackforge.group</a>
+          <a href="tel:+918308966290">+91 83089 66290</a>
+          <a>Akola, Maharashtra, India</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> BlackForgeX Pvt. Ltd. All rights reserved.</span>
+        <span>Forged with precision ⚒</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/guides.js"></script>
+</body>
+</html>
