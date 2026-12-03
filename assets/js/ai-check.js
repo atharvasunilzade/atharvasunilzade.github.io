@@ -1,7 +1,7 @@
 /* BlackForgeX AI Visibility Check: page logic (no dependencies) */
 (function () {
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  var API = LOCAL ? '' : 'https://blackforge-ai-check.SUBDOMAIN.workers.dev';
+  var API = LOCAL ? '' : 'https://blackforge-ai-check.atharva-sunil-zade.workers.dev';
   var PAGE = 'https://blackforge.group/ai-check/';
   var WA_NUM = '918308966290';
   var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
