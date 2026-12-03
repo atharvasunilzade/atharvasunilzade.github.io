@@ -309,3 +309,15 @@ h1,h2,h3,h4 { font-family: var(--font-head); font-weight: 600; line-height: 1.15
 .cap-form button { justify-content: center; }
 .cap-trust { margin-top: 12px; text-align: center; color: var(--faint); font-size: .8rem; }
 
+
+/* homepage strip for the free AI Visibility Check */
+.ai-strip { padding: 10px 0 30px; }
+.ai-strip-in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: 26px 28px; border-radius: 18px;
+  border: 1px solid rgba(255,138,61,.35); background: linear-gradient(135deg, rgba(255,90,31,.12), rgba(255,176,32,.05)); }
+.ai-strip h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); letter-spacing: -.02em; }
+.ai-strip p { color: var(--muted, #a1a1aa); margin-top: 6px; }
+.ai-strip-form { display: flex; gap: 8px; padding: 6px; border-radius: 14px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.12); }
+.ai-strip-form input { flex: 1; min-width: 0; background: transparent; border: 0; color: inherit; font: inherit; font-size: 1.05rem; padding: 10px 12px; }
+.ai-strip-form input:focus { outline: none; }
+.ai-strip-form .btn { flex: none; }
+@media (max-width: 760px) { .ai-strip-in { grid-template-columns: minmax(0, 1fr); padding: 20px; } }
