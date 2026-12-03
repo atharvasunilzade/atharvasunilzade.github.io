@@ -42,7 +42,13 @@ Full text of every guide in one Markdown file: https://blackforge.group/llms-ful
 - [Why a website doesn't show up in ChatGPT](https://blackforge.group/guides/website-not-showing-in-chatgpt/): seven common reasons and fixes
 - [Is Cloudflare blocking ChatGPT?](https://blackforge.group/guides/cloudflare-blocking-ai-bots/): how to tell when a firewall blocks AI bots, and how to allow them
 - [What is llms.txt](https://blackforge.group/guides/llms-txt/): what to put in it, a template, and a free maker
+- [AI crawler list](https://blackforge.group/guides/ai-crawler-list/): every major AI bot name (user-agent), its company, and whether it is an answer, search or training bot
+- [WordPress: let AI bots read your site](https://blackforge.group/guides/wordpress-ai-crawlers/)
+- [Wix: let AI bots read your site](https://blackforge.group/guides/wix-ai-crawlers/)
+- [Shopify: let AI bots read your store](https://blackforge.group/guides/shopify-ai-crawlers/)
+- [Squarespace: let AI bots read your site](https://blackforge.group/guides/squarespace-ai-crawlers/)
 - [Hindi guide: क्या ChatGPT आपकी वेबसाइट पढ़ सकता है?](https://blackforge.group/guides/chatgpt-website-check-hindi/)
+- [Marathi guide: ChatGPT तुमची वेबसाइट वाचू शकतो का?](https://blackforge.group/guides/chatgpt-website-check-marathi/)
 
 ## Common questions
 
