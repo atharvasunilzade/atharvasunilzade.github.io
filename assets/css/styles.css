@@ -321,3 +321,10 @@ h1,h2,h3,h4 { font-family: var(--font-head); font-weight: 600; line-height: 1.15
 .ai-strip-form input:focus { outline: none; }
 .ai-strip-form .btn { flex: none; }
 @media (max-width: 760px) { .ai-strip-in { grid-template-columns: minmax(0, 1fr); padding: 20px; } }
+
+/* privacy / legal page */
+.legal h2 { font-size: 1.35rem; margin: 34px 0 10px; letter-spacing: -.01em; }
+.legal h2:first-child { margin-top: 0; }
+.legal p { color: var(--muted); line-height: 1.75; }
+.legal p + p { margin-top: 12px; }
+.legal a { color: var(--ember-3); text-decoration: underline; text-underline-offset: 3px; }
