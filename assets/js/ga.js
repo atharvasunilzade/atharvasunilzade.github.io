@@ -17,7 +17,9 @@
   // off in GA admin too, because those would read the address bar again.)
   window.gtag('set', clean);
   window.gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false });
-  window.gtag('config', ID, clean);
+  // The automatic page view is off: we send it ourselves, with the clean address.
+  window.gtag('config', ID, { page_location: clean.page_location, page_referrer: clean.page_referrer, send_page_view: false });
+  window.gtag('event', 'page_view', { page_location: clean.page_location, page_referrer: clean.page_referrer, page_title: document.title });
   var s = document.createElement('script');
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
