@@ -33,6 +33,15 @@
 
 - [AI Visibility Check](https://blackforge.group/ai-check/): free check of whether ChatGPT, Claude, Perplexity, Gemini, Google and other AI and search bots may read a website, can actually get through its firewall, and can read its text without JavaScript. Gives a score out of 100, fixes in plain words, and an llms.txt maker. No sign-up
 
+## Guides: getting a business found by AI
+
+- [How to check if ChatGPT can read your website](https://blackforge.group/guides/can-chatgpt-read-my-website/): the free check, how to read the result, and how to check robots.txt and firewalls by hand
+- [robots.txt for AI](https://blackforge.group/guides/robots-txt-for-ai/): copy-paste rules to allow ChatGPT, Claude, Perplexity and Gemini, or to stay in AI answers while opting out of AI training; full list of AI bot names
+- [Why a website doesn't show up in ChatGPT](https://blackforge.group/guides/website-not-showing-in-chatgpt/): seven common reasons and fixes
+- [Is Cloudflare blocking ChatGPT?](https://blackforge.group/guides/cloudflare-blocking-ai-bots/): how to tell when a firewall blocks AI bots, and how to allow them
+- [What is llms.txt](https://blackforge.group/guides/llms-txt/): what to put in it, a template, and a free maker
+- [Hindi guide: क्या ChatGPT आपकी वेबसाइट पढ़ सकता है?](https://blackforge.group/guides/chatgpt-website-check-hindi/)
+
 ## Common questions
 
 - **Where is BlackForgeX based?** Akola, Maharashtra, India. It works with businesses anywhere in India and abroad.
