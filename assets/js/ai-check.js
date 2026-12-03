@@ -172,7 +172,8 @@
     }
     show(data);
     track('check_done', { score_band: data.score >= 85 ? 'good' : data.score >= 60 ? 'partial' : 'poor' });
-    try { history.replaceState(null, '', location.pathname + '?url=' + encodeURIComponent(data.host)); } catch (e) {}
+    // The address bar is deliberately NOT updated with ?url=: analytics reads the address bar, and the
+    // website someone checks must never reach Google. The share buttons build their own links.
   }
 
   // ---------- report ----------
@@ -456,6 +457,9 @@
 
   // ---------- start ----------
   var q = new URLSearchParams(location.search).get('url');
+  // Read the shared link's ?url=, then take it out of the address bar at once (this script runs before
+  // the deferred analytics loader), so no analytics event can ever carry the checked website.
+  if (q) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
   if (q) { input.value = q; setTimeout(function () { run(q, false); }, 400); }
   else setTimeout(function () { show(sample()); }, REDUCE ? 0 : 600);
 })();
